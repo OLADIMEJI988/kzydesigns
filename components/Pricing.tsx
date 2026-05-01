@@ -80,7 +80,7 @@ export default function Pricing() {
               onClick={() => setActiveTab("brand")}
               className={`relative z-10 px-3 lg:px-6 py-2.5 text-[12px] lg:text-[15px] rounded-full transition-all duration-300 cursor-pointer ${
                 activeTab === "brand"
-                  ? "font-[Interregular] text-white"
+                  ? "font-[Interregular] text-[var(--background)]"
                   : "font-[Interlight] text-[#8E90A6]"
               }`}
             >
@@ -92,7 +92,7 @@ export default function Pricing() {
               onClick={() => setActiveTab("app")}
               className={`relative z-10 px-3 lg:px-6 py-2.5 text-[12px] lg:text-[15px] rounded-full transition-all duration-300 cursor-pointer ${
                 activeTab === "app"
-                  ? "font-[Interregular] text-white"
+                  ? "font-[Interregular] text-[var(--background)]"
                   : "font-[Interlight] text-[#8E90A6]"
               }`}
             >

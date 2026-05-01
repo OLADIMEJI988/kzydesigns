@@ -4,7 +4,7 @@ import WebsiteComp from "./WebsiteComp";
 
 export default function WebDevelopment() {
   return (
-    <div className="py-12 sm:py-20 px-4 sm:px-6 flex flex-col items-center gap-12 sm:gap-18 bg-[#F6F7FB] text-[#080735]">
+    <div className="py-12 sm:py-20 px-4 sm:px-6 flex flex-col items-center gap-12 sm:gap-18 bg-[var(--background)] text-[var(--text)]">
       <div className="flex flex-col gap-4 sm:gap-5 items-center text-center">
         <p className="text-[40px] sm:text-[60px] md:text-[80px] font-[Serifregular] tracking-wider leading-tight">
           Website Development

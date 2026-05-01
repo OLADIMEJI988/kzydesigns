@@ -16,6 +16,33 @@ export default function Hero() {
   const [revealStarted, setRevealStarted] = useState(false);
   const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    const check = () => {
+      setDarkMode(document.documentElement.classList.contains("dark"));
+    };
+
+    check();
+
+    const observer = new MutationObserver(check);
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    const isDark = saved === "dark";
+
+    setDarkMode(isDark);
+    document.documentElement.classList.toggle("dark", isDark);
+  }, []);
+
   useEffect(() => {
     if (!textRef.current) return;
 
@@ -94,9 +121,9 @@ export default function Hero() {
   }, [ctaDone]);
 
   return (
-    <div className="relative flex flex-col items-center justify-center py-15 overflow-hidden text-[#080735] bg-[#F6F7FB]">
+    <div className="relative flex flex-col items-center justify-center py-15 overflow-hidden text-[var(--text)] bg-[var(--background)]">
       {/* Background Text */}
-      <h1 className="absolute hidden sm:block text-[260px] md:text-[360px] lg:text-[460px] font-[Serifregular] text-[#74777F]/2 tracking-[0.02em] -translate-y-20 sm:-translate-y-37 select-none pointer-events-none">
+      <h1 className="absolute hidden sm:block text-[260px] md:text-[360px] lg:text-[460px] font-[Serifregular] text-[#74777F]/1 tracking-[0.02em] -translate-y-20 sm:-translate-y-37 select-none pointer-events-none">
         Growth
       </h1>
 
@@ -108,7 +135,12 @@ export default function Hero() {
             : "opacity-0 -translate-y-3"
         } animate-[floatSoft_4s_ease-in-out_infinite]`}
       >
-        <Image src="/banner.svg" alt="num1" fill className="object-contain" />
+        <Image
+          src={darkMode ? "/bannerdark.svg" : "/banner.svg"}
+          alt="num1"
+          fill
+          className="object-contain"
+        />
       </div>
 
       <div className="relative px-4 sm:px-0 z-10 flex flex-col items-center text-center">
@@ -147,10 +179,16 @@ export default function Hero() {
         <Link href="/contact">
           <div
             ref={btnRef}
-            className="border border-[#080735] rounded-full flex py-3 sm:py-3.5 px-5 sm:px-6 gap-2.5 text-[14px] sm:text-[16px] font-[Interregular] mt-4 sm:mt-2 cursor-pointer transition-all duration-700 ease-out opacity-0 translate-y-6 hover:scale-105 active:scale-95"
+            className="border border-[var(--text)] rounded-full flex py-3 sm:py-3.5 px-5 sm:px-6 gap-2.5 text-[14px] sm:text-[16px] font-[Interregular] mt-4 sm:mt-2 cursor-pointer transition-all duration-700 ease-out opacity-0 translate-y-6 hover:scale-105 active:scale-95"
           >
             <p>Book a Demo</p>
-            <Image src="/arrowupdark.svg" alt="arrow" width={20} height={20} />
+
+            <Image
+              src={darkMode ? "/arrowupwhite.svg" : "/arrowupdark.svg"}
+              alt="logo"
+              width={20}
+              height={20}
+            />
           </div>
         </Link>
 
@@ -167,8 +205,8 @@ export default function Hero() {
             `}
         >
           <Image
-            src="/handshake.svg"
-            alt="arrow"
+            src={darkMode ? "/handshakedark.svg" : "/handshake.svg"}
+            alt="handimg"
             width={150}
             height={66}
             className="w-16 sm:w-37.5 h-auto"

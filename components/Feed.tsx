@@ -31,7 +31,7 @@ const feedColumns = [
 
 export default function Feed() {
   return (
-    <div className="2xl:px-[5%] px-4 lg:px-[3%] flex flex-col items-center gap-12 sm:gap-18 bg-[#F6F7FB] text-[#080735] pt-20 pb-30 lg:pb-37.5">
+    <div className="2xl:px-[5%] px-4 lg:px-[3%] flex flex-col items-center gap-12 sm:gap-18 bg-[var(--background)] text-[var(--text)] pt-20 pb-30 lg:pb-37.5">
       <p className="text-[40px] sm:text-[60px] md:text-[80px] font-[Serifregular] tracking-wider leading-tight text-center">
         Feed & Activity
       </p>

@@ -42,7 +42,7 @@ export default function Rates() {
 
         <div className="
           flex flex-col items-center 
-          text-[#080735] bg-[#F6F7FB] 
+          text-[var(--text)] bg-[var(--background)]
           gap-10 md:gap-15.5 
           py-12 md:py-15 
           relative 

@@ -29,7 +29,14 @@ export default function Portfolio() {
           <p className="text-[49px]">I Create; Therefore, I am</p>
         </div>
 
-        <div className="absolute z-20 right-10 bottom-10 max-w-88.25 bg-white/7 backdrop-blur-md text-white py-12.5 px-8.75 font-[Interregular]">
+        <div
+          className="
+            absolute z-20 
+            bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-sm
+            md:right-10 md:left-auto md:translate-x-0 md:bottom-10 md:max-w-88.25
+            bg-white/7 backdrop-blur-md text-white py-12.5 px-8.75 font-[Interregular]
+          "
+        >
           <p>
             I’m Salaudeen, founder of KZY Designs & Tech Hub, a studio building
             digital products and shaping brand identities. I’m also growing

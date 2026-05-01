@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { useState, useEffect } from "react";
 
 type ItemProps = {
   num: string;
@@ -8,7 +9,7 @@ type ItemProps = {
 
 const Item = ({ num, text }: ItemProps) => (
   <div className="flex gap-5.5 items-center">
-    <div className="w-11 h-11 bg-[#DEDFE7] rounded-full flex items-center justify-center shrink-0">
+    <div className="w-11 h-11 bg-[var(--muted)] rounded-full flex items-center justify-center shrink-0">
       <p className="font-[Interregular] lg:text-[19px]">{num}</p>
     </div>
     <p className="text-[18px] lg:text-[21px] leading-[150%]">{text}</p>
@@ -16,8 +17,35 @@ const Item = ({ num, text }: ItemProps) => (
 );
 
 export default function Service() {
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    const check = () => {
+      setDarkMode(document.documentElement.classList.contains("dark"));
+    };
+
+    check();
+
+    const observer = new MutationObserver(check);
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    const isDark = saved === "dark";
+
+    setDarkMode(isDark);
+    document.documentElement.classList.toggle("dark", isDark);
+  }, []);
+
   return (
-    <div className="2xl:px-[5%] px-8 lg:px-[3%] flex flex-col items-center gap-18 bg-[#F6F7FB] text-[#080735] py-20">
+    <div className="2xl:px-[5%] px-8 lg:px-[3%] flex flex-col items-center gap-18 bg-[var(--background)] text-[var(--text)] py-20">
       <p className="text-[40px] sm:text-[60px] md:text-[80px] font-[Serifregular] tracking-wider leading-tight text-center">
         Service & Expertise
       </p>
@@ -39,7 +67,12 @@ export default function Service() {
               Creativity
             </p>
             <div className="hidden lg:block lg:absolute top-0 -translate-x-30 -translate-y-10">
-              <Image src="/bulb.svg" alt="icon" width={96} height={104} />
+              <Image
+                src={darkMode ? "/bulbdark.svg" : "/bulb.svg"}
+                alt="icon"
+                width={96}
+                height={104}
+              />
             </div>
           </div>
 
@@ -69,7 +102,7 @@ export default function Service() {
             </p>
             <div className="hidden lg:block lg:absolute top-0 right-0 -translate-y-30 lg:translate-x-25">
               <Image
-                src="/messagecloud.svg"
+                src={darkMode ? "/messageclouddark.svg" : "/messagecloud.svg"}
                 alt="icon"
                 width={126}
                 height={105}
@@ -111,7 +144,7 @@ export default function Service() {
             </p>
             <div className="hidden lg:block lg:absolute top-0 right-0 -translate-y-30 lg:translate-x-25">
               <Image
-                src="/messagecloud.svg"
+                src={darkMode ? "/messageclouddark.svg" : "/messagecloud.svg"}
                 alt="icon"
                 width={126}
                 height={105}
@@ -137,7 +170,11 @@ export default function Service() {
             </p>
             <div className="hidden lg:block lg:absolute top-0 -translate-x-30 -translate-y-18">
               <Image
-                src="/handholdingphone.svg"
+                src={
+                  darkMode
+                    ? "/handholdingphonedark.svg"
+                    : "/handholdingphone.svg"
+                }
                 alt="icon"
                 width={96}
                 height={104}
@@ -168,7 +205,12 @@ export default function Service() {
               AdminOps
             </p>
             <div className="hidden lg:block lg:absolute top-0 right-0 -translate-y-54 lg:translate-x-25">
-              <Image src="/guyinpic.svg" alt="icon" width={201} height={204} />
+              <Image
+                src={darkMode ? "/guyinpicdark.svg" : "/guyinpic.svg"}
+                alt="icon"
+                width={201}
+                height={204}
+              />
             </div>
           </div>
 
@@ -215,7 +257,12 @@ export default function Service() {
               AdminOps
             </p>
             <div className="hidden lg:block lg:absolute top-0 right-0 -translate-y-54 lg:translate-x-25">
-              <Image src="/guyinpic.svg" alt="icon" width={201} height={204} />
+              <Image
+                src={darkMode ? "/guyinpicdark.svg" : "/guyinpic.svg"}
+                alt="icon"
+                width={201}
+                height={204}
+              />
             </div>
           </div>
         </div>

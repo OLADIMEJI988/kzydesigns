@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { motion, Variants } from "framer-motion";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 
 const textContainer: Variants = {
@@ -56,13 +57,40 @@ export default function Footer() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    const check = () => {
+      setDarkMode(document.documentElement.classList.contains("dark"));
+    };
+
+    check();
+
+    const observer = new MutationObserver(check);
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    const isDark = saved === "dark";
+
+    setDarkMode(isDark);
+    document.documentElement.classList.toggle("dark", isDark);
+  }, []);
+
   return (
-    <div className="2xl:px-[5%] lg:px-[3%] px-4 sm:px-6 flex flex-col items-center gap-12 sm:gap-23 bg-[#FAFAFD] text-[#080735] py-12 sm:py-13 font-[Interregular]">
+    <div className="2xl:px-[5%] lg:px-[3%] px-4 sm:px-6 flex flex-col items-center gap-12 sm:gap-23 bg-[var(--footerbg)] text-[var(--text)] py-12 sm:py-13 font-[Interregular]">
       {/* TOP */}
       <div className="flex flex-col sm:flex-row w-full justify-between items-center gap-10 lg:gap-6">
         <Image
-          src="/logo.svg"
-          alt="logo"
+          src={darkMode ? "/logodark.svg" : "/logo.svg"}
+          alt="icon"
           width={570}
           height={163}
           className="w-75 md:w-142.5 h-auto"
@@ -86,7 +114,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <div className="w-12.5 h-12.5 border border-[#8E90A6] rounded-full flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition">
+              <div className="w-12.5 h-12.5 border border-[#8E90A6] bg-[#f6f7fb] rounded-full flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition">
                 <Image
                   src={`/${item.icon}.svg`}
                   alt={item.icon}
@@ -126,8 +154,8 @@ export default function Footer() {
             >
               <p>Book a Demo</p>
               <Image
-                src="/arrowupdark.svg"
-                alt="arrow"
+                src={darkMode ? "/arrowupwhite.svg" : "/arrowupdark.svg"}
+                alt="logo"
                 width={20}
                 height={20}
               />
@@ -184,7 +212,7 @@ export default function Footer() {
         <div className="w-full">
           <Image
             className="w-full"
-            src="/footerimage.svg"
+            src={darkMode ? "/footerimagedark.svg" : "/footerimage.svg"}
             alt="footerimg"
             width={570}
             height={163}
@@ -206,7 +234,7 @@ export default function Footer() {
               delay: 0.8,
             }}
             viewport={{ once: true }}
-            className="border border-[#8E90A6] rounded-full flex items-center justify-center cursor-pointer p-2.5 hover:scale-105 active:scale-95 transition"
+            className="border border-[#8E90A6] bg-[#f6f7fb] rounded-full flex items-center justify-center cursor-pointer p-2.5 hover:scale-105 active:scale-95 transition"
           >
             <Image
               src="/uparrow.svg"

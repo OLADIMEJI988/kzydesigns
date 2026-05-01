@@ -25,7 +25,7 @@ export default function BrandDesign() {
       md:pt-20 md:pb-37.5
       flex flex-col items-center 
       gap-12 md:gap-18 
-      bg-[#F6F7FB] text-[#080735] 
+      bg-[var(--background)] text-[var(--text)] 
       px-4 sm:px-6 md:px-[3%] 2xl:px-[5%]
     "
     >

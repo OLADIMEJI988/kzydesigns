@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function TrustedBusinesses() {
   return (
-    <div className="relative pt-3 lg:pt-10 pb-22 lg:pb-27.5 w-full flex flex-col items-center gap-10.5 overflow-hidden text-[#080735] bg-[#F6F7FB]">
+    <div className="relative pt-3 lg:pt-10 pb-22 lg:pb-27.5 w-full flex flex-col items-center gap-10.5 overflow-hidden text-[var(--text)] bg-[var(--background)]">
 
       <div>
         <p className="font-[Interregular]">Trusted by forward thinking businesses</p>
@@ -12,10 +12,10 @@ export default function TrustedBusinesses() {
       <div className="relative w-full overflow-hidden">
 
         {/* Left Fade */}
-        <div className="absolute left-0 top-0 h-full w-28 z-20 pointer-events-none bg-linear-to-r from-[#F6F7FB] to-transparent" />
+        <div className="absolute left-0 top-0 h-full w-28 z-20 pointer-events-none bg-linear-to-r from-[var(--background)] to-transparent" />
 
         {/* Right Fade */}
-        <div className="absolute right-0 top-0 h-full w-28 z-20 pointer-events-none bg-linear-to-l from-[#F6F7FB] to-transparent" />
+        <div className="absolute right-0 top-0 h-full w-28 z-20 pointer-events-none bg-linear-to-l from-[var(--background)] to-transparent" />
 
         <div className="flex gap-16 w-max animate-logos">
         

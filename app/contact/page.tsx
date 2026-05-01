@@ -51,11 +51,11 @@ export default function Contact() {
   };
 
   return (
-    <div className="text-[#080735] bg-[#F6F7FB] font-[Interregular]">
+    <div className="text-[#080735] bg-[var(--background)] font-[Interregular]">
       <Navbar />
 
       {/* HEADER */}
-      <div className="mt-12 lg:mt-13 flex flex-col items-center text-center">
+      <div className="mt-12 text-[var(--text)]  lg:mt-13 flex flex-col items-center text-center">
         <p className="text-[40px] sm:text-[60px] md:text-[80px] font-[Serifregular] tracking-wider leading-tight">
           Contact Us
         </p>
@@ -67,7 +67,7 @@ export default function Contact() {
       <div className="2xl:px-[5%] lg:px-[3%] px-4 sm:px-6">
         <div className="mt-10 sm:mt-18 mb-30 sm:mb-37.5 bg-[#FAFAFD] p-2.5 sm:pr-9.5 flex flex-col lg:flex-row gap-6 sm:gap-9.5">
 
-          <div className="bg-[#080735] w-full lg:w-121.75 h-auto lg:h-161.75 p-7 sm:p-10 text-[#F6F7FB] rounded-xl lg:rounded-l-xl">
+          <div className="bg-[var(--contactbg)] w-full lg:w-121.75 h-auto lg:h-161.75 p-7 sm:p-10 text-[#F6F7FB] rounded-xl lg:rounded-l-xl">
             <div className="flex flex-col gap-1.5">
               <p className="font-[Intersemibold] text-[24px] sm:text-[28px]">
                 Contact Information
@@ -98,7 +98,7 @@ export default function Contact() {
               <div className="flex items-center justify-center w-7.5 h-7.5 bg-[#1C1A4A] rounded-full">
                 <Image src="/instagramwhite.svg" alt="instagram" width={15} height={15} />
               </div>
-              <div className="flex items-center justify-center w-7.5 h-7.5 bg-[#F6F7FB] rounded-full">
+              <div className="flex items-center justify-center w-7.5 h-7.5 bg-[#f6f7fb] rounded-full">
                 <Image src="/whatsapp.svg" alt="whats" width={15} height={15} />
               </div>
               <div className="flex items-center justify-center w-7.5 h-7.5 bg-[#1C1A4A] rounded-full">

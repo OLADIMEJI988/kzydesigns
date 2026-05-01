@@ -38,7 +38,7 @@ export default function About() {
   China.`;
 
   return (
-    <div className="flex flex-col items-center text-[#080735] bg-[#F6F7FB] gap-10 sm:gap-15.5 py-12 sm:py-20 relative px-4 sm:px-0 2xl:px-[5%] lg:px-[3%]">
+    <div className="flex flex-col items-center text-[var(--text)] bg-[var(--background)] gap-10 sm:gap-15.5 py-12 sm:py-20 relative px-4 sm:px-0 2xl:px-[5%] lg:px-[3%]">
       <p className="text-[40px] sm:text-[60px] md:text-[80px] font-[Serifregular] tracking-wider leading-tight text-center">
         About & Background
       </p>
